@@ -11,5 +11,8 @@
   },
   "dependencies": {
     "astro": "^5.17.1"
+  },
+  "devDependencies": {
+    "marked": "^18.4.1"
   }
 }

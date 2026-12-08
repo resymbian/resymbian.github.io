@@ -34,62 +34,57 @@ function fmtSize(bytes: number) {
         <code>installserver</code> / Open4All.
       </li>
       <li>
-        <strong><a href="#downloads">NotiHelper</a></strong> —
+        <strong><a href="/apps/notihelper/">NotiHelper</a></strong> —
         Native S60 background notifications and Messaging Inbox entries for ResyGram &amp; SymCord.
       </li>
     </ul>
   </fieldset>
 
-  <h2 id="downloads">Direct Downloads</h2>
+  <h2 id="downloads">Apps &amp; Direct Downloads</h2>
   <p class="muted">
-    Direct links to the latest release files — no need to load the full GitHub web UI on your phone.
-    Last updated: {releases.generatedAt}.
+    Tap an app for its guide/README, or download directly without loading GitHub Web.
+    Updated: {releases.generatedAt}.
   </p>
 
-  <table class="apps">
-    <thead>
-      <tr>
-        <th>App</th>
-        <th>Version</th>
-        <th>Direct Download</th>
-      </tr>
-    </thead>
-    <tbody>
-      {releases.projects.map((p) => (
-        <tr>
-          <td>
-            <strong>{p.name}</strong> <span class="muted">({p.category})</span><br />
-            {p.description}<br />
-            <span class="muted">{p.notes}</span>
-          </td>
-          <td>
-            {p.tag ? (
-              <>
-                <span class="tag">{p.tag}</span>
-                {p.publishedAt && <div class="muted">{p.publishedAt}</div>}
-              </>
-            ) : (
-              <span class="muted">—</span>
-            )}
-          </td>
-          <td>
-            {p.assets.length > 0 ? (
-              <ul class="dl-list">
-                {p.assets.map((a) => (
-                  <li>
-                    <a href={a.url}>{a.name}</a>{' '}
-                    <span class="muted">({fmtSize(a.size)})</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <a href={`https://github.com/resymbian/${p.repo}/releases`}>Releases page</a>
-            )}
-          </td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
+  {releases.projects.map((p) => (
+    <div class="app-card">
+      <div class="app-head">
+        {p.logoUrl && (
+          <img
+            src={p.logoUrl}
+            alt={p.name}
+            width="24"
+            height="24"
+            class="app-icon"
+          />
+        )}
+        <a class="app-title" href={`/apps/${p.slug}/`}>{p.name}</a>
+        {' '}
+        {p.tag && <span class="tag">{p.tag}</span>}
+        {' '}
+        <span class="muted">({p.category})</span>
+      </div>
+
+      <p style="margin-bottom:4px;">
+        {p.description} <a href={`/apps/${p.slug}/`}>Details &amp; README →</a>
+      </p>
+
+      {p.assets.length > 0 ? (
+        <ul class="dl-list">
+          {p.assets.map((a) => (
+            <li>
+              <a href={a.url}>{a.name}</a>{' '}
+              <span class="muted">({fmtSize(a.size)})</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="muted">
+          <a href={`https://github.com/resymbian/${p.repo}/releases`}>Releases page</a>
+        </div>
+      )}
+    </div>
+  ))}
 
   <h2 id="web-tools">Web Tools (Modern Browser)</h2>
   <ul>
@@ -107,7 +102,7 @@ function fmtSize(bytes: number) {
   <ol>
     <li>
       <strong>J2ME apps (<code>.jar</code>):</strong> Download the <code>.jar</code> file
-      (or <code>.jad</code> + <code>.jar</code> in the same folder) and open it from the phone's File Manager.
+      (or <code>.jad</code> + <code>.jar</code> in the same folder) and open it from File Manager.
     </li>
     <li>
       <strong>HTTPS on S60v3:</strong> Install the

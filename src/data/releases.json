@@ -2,11 +2,16 @@
   "generatedAt": "2026-12-08",
   "projects": [
     {
+      "slug": "resygram",
       "repo": "ResyGram",
+      "branch": "main",
+      "icon": "res/icon.png",
       "name": "ResyGram",
       "category": "Messaging",
       "description": "Telegram client for J2ME / Symbian (direct MTProto, no proxy).",
       "notes": "Install the .jar. Optional: NotiHelper for background notifications.",
+      "logoUrl": "https://raw.githubusercontent.com/resymbian/ResyGram/main/res/icon.png",
+      "readme": "<p align=\"center\">\n  <strong>Telegram for legacy Java / Symbian phones (MIDP 2.0 / CLDC 1.1).</strong><br>\n  Direct MTProto connection — no proxy or relay required.\n</p>\n\n## Features\n\n- Direct MTProto sign-in and chat (no proxy needed; auto-falls back from port 443 to 5222).\n- Full-screen chat bubbles, emoji picker, reactions, and media/file upload & download.\n- Search and join channels, groups, and users.\n- Background notifications via [NotiHelper](https://github.com/resymbian/NotiHelper).\n\n## How to install\n\n1. **Install ResyGram:** Download `ResyGram-<version>.jar` from [Releases](https://github.com/resymbian/ResyGram/releases), copy it to your phone (USB, Bluetooth, or memory card), and open it from the File Manager. *(For browser/OTA install, keep `.jad` and `.jar` in the same folder and open `.jad`.)*\n2. **Background notifications (optional):** Install [NotiHelper](https://github.com/resymbian/NotiHelper) (`NotiHelper.sisx`). Requires a hacked Symbian phone (`installserver` / Open4All — a full guide will be published on our website soon).\n\n## Build\n\nRequires JDK 8 (`secrets/telegram.yaml` locally, or `TG_API_ID` / `TG_API_HASH` env vars):\n\n```sh\n./tools/bootstrap.ps1\nJDK8_HOME=/path/to/jdk8 ./tools/build.sh -Target tg -Env production -Release -ArtifactName ResyGram-<version>\n```\n\n## Credits\n\nStarted from [J2MEgram](https://github.com/smbdsbrain/J2MEgram) (WTFPL). Emoji art: Noto Emoji (Apache 2.0).",
       "tag": "v0.2.20",
       "publishedAt": "2026-12-08",
       "assets": [
@@ -23,11 +28,16 @@
       ]
     },
     {
+      "slug": "symcord",
       "repo": "SymCord",
+      "branch": "resymbian-features",
+      "icon": "img/symcord_logo.png",
       "name": "SymCord",
       "category": "Messaging",
       "description": "Discord client for Symbian S60v3 / J2ME with emojis and reactions.",
       "notes": "Requires nnproject TLS 1.2 patch on S60v3.",
+      "logoUrl": "https://raw.githubusercontent.com/resymbian/SymCord/resymbian-features/img/symcord_logo.png",
+      "readme": "<p align=\"center\">\n  <strong>Discord client for Symbian S60v3 / J2ME phones (Nokia E51).</strong><br>\n  Proxyless connection with emojis, reactions, and unread indicators.\n</p>\n\n> [!NOTE]\n> Discofi fork is switching to Symcord. You will not lost any info, the app internals and system name is the same.\n\n## Features\n\n- Direct Discord connection (no proxy required).\n- Servers, DMs, replies, image viewing, and video playback.\n- Unicode & custom guild emojis, message reactions, and unread indicators.\n- Background notifications via [NotiHelper](https://github.com/resymbian/NotiHelper).\n\n## How to install\n\n1. **Install the TLS patch (Symbian S60v3):** Install the [nnproject TLS 1.2 patch](https://nnproject.cc/tls/) so the phone can connect over HTTPS.\n2. **Install SymCord:** Download `discofi.jar` from [Releases](https://github.com/resymbian/SymCord/releases), copy it to your phone (USB, Bluetooth, or memory card), and open it from the File Manager.\n3. **Background notifications (optional):** Install [NotiHelper](https://github.com/resymbian/NotiHelper) (`NotiHelper.sisx`). Requires a hacked Symbian phone (`installserver` / Open4All — a full guide will be published on our website soon).\n\n## Build\n\n```sh\n./build.sh\n```",
       "tag": "v1.7.5",
       "publishedAt": "2026-12-08",
       "assets": [
@@ -74,11 +84,16 @@
       ]
     },
     {
+      "slug": "notihelper",
       "repo": "NotiHelper",
+      "branch": "main",
+      "icon": null,
       "name": "NotiHelper",
       "category": "System",
       "description": "Background notification helper for ResyGram and SymCord.",
       "notes": "Requires hacked Symbian (installserver / Open4All).",
+      "logoUrl": null,
+      "readme": "Background notification helper for Nokia S60 3rd Edition (E51). Gives J2ME apps (ResyGram, SymCord) native system notes and Messaging Inbox entries.\n\n## Features\n\n- Shows an Avkon global note on screen when a message arrives.\n- Saves an unread entry in **Messaging → Inbox**.\n- Listens locally on `127.0.0.1:4711` and auto-starts on Symbian boot.\n\n## Install\n\n1. Requires a hacked Symbian phone (Open4All + `installserver`).\n2. Download `NotiHelper.sisx` from [Releases](https://github.com/resymbian/NotiHelper/releases), copy it to the phone (`C:` / Phone memory), and install it.\n3. Reboot (or open **NotiHelper** from the menu once).\n\n## Build\n\nRequires the S60 3rd FP1 SDK Docker image:\n\n```sh\ndocker build -t notihelper-sdk:latest -f docker/Dockerfile .\ndocker run --rm -v \"$PWD:/src:ro\" -v \"$PWD/out:/out\" notihelper-sdk:latest\n```",
       "tag": "v1.2.0",
       "publishedAt": "2026-12-08",
       "assets": [
@@ -90,11 +105,16 @@
       ]
     },
     {
+      "slug": "stube",
       "repo": "STube",
+      "branch": "main",
+      "icon": "res/logo160.png",
       "name": "STube",
       "category": "Media",
       "description": "YouTube client via S60Tube with RealPlayer video & MP3 audio player.",
       "notes": "Install the .jar.",
+      "logoUrl": "https://raw.githubusercontent.com/resymbian/STube/main/res/logo160.png",
+      "readme": "YouTube client for Symbian S60 / J2ME phones via [S60Tube](https://s60tube.io.vn/).\n\n## Features\n\n- Search videos and music with thumbnails and pagination.\n- Video playback in native RealPlayer (MP4, 3GP, RTSP).\n- Built-in background-capable MP3 audio player with playlist support.\n\n## Install\n\n1. Download `STube-<version>.jar` from [Releases](https://github.com/resymbian/STube/releases).\n2. Copy it to your phone and open it from the File Manager.\n3. Grant network access when prompted.\n\n## Build\n\nRequires JDK 8:\n\n```sh\n./tools/bootstrap.sh\n./tools/build.sh\n```",
       "tag": "v1.0.14",
       "publishedAt": "2026-12-08",
       "assets": [
@@ -111,11 +131,16 @@
       ]
     },
     {
+      "slug": "symtimer",
       "repo": "SymTimer",
+      "branch": "main",
+      "icon": "res/icon.png",
       "name": "SymTimer",
       "category": "Utilities",
       "description": "Countdown timer and stopwatch with laps and alarm.",
       "notes": "Install the .jar.",
+      "logoUrl": "https://raw.githubusercontent.com/resymbian/SymTimer/main/res/icon.png",
+      "readme": "A lightweight countdown timer and stopwatch for Nokia S60 / J2ME keypad phones (240×320).\n\n## Features\n\n- **Countdown** (0–99h) with progress bar, tone alarm, and vibration.\n- **Stopwatch** with hundredths of a second and lap times.\n- Full-screen dark UI with direct `Options` (left) and `Exit` (right) soft keys.\n\n## Controls\n\n| Key | Action |\n| --- | --- |\n| D-pad ← / → / ↑ / ↓ or digits | Set countdown time |\n| OK / `5` | Start / pause |\n| `*` | Switch between countdown and stopwatch |\n| `#` | Reset |\n| `1` | Record lap (stopwatch) |\n| Left / Right soft key | Options / Exit |\n\n## Install\n\n1. Download `SymTimer-<version>.jar` from [Releases](https://github.com/resymbian/SymTimer/releases).\n2. Copy it to your phone and open it from the File Manager.\n\n## Build\n\nRequires JDK 8:\n\n```sh\n./tools/bootstrap.sh\n./tools/build.sh\n```",
       "tag": "v1.2.2",
       "publishedAt": "2026-12-08",
       "assets": [
@@ -132,11 +157,16 @@
       ]
     },
     {
+      "slug": "symfeed",
       "repo": "SymFeed",
+      "branch": "main",
+      "icon": "res/icon.png",
       "name": "SymFeed",
       "category": "Utilities",
       "description": "Lightweight RSS/Atom feed reader for S60 / J2ME.",
       "notes": "HTTPS feeds require nnproject TLS 1.2 patch.",
+      "logoUrl": "https://raw.githubusercontent.com/resymbian/SymFeed/main/res/icon.png",
+      "readme": "A lightweight RSS/Atom reader for Symbian S60 / J2ME phones.\n\n## Features\n\n- Supports HTTP and HTTPS feeds (HTTPS requires the [nnproject TLS 1.2 patch](https://nnproject.cc/tls/)).\n- 4 view modes, image loading, and full-screen reading.\n- Built-in source management (`Options → Add source`).\n\n## Install\n\n1. Download `SymFeed-<version>.jar` from [Releases](https://github.com/resymbian/SymFeed/releases).\n2. Copy it to your phone and open it from the File Manager.\n\n## Build\n\nRequires JDK 8:\n\n```sh\n./tools/bootstrap.sh\n./tools/build.sh\n```",
       "tag": "v1.3.0",
       "publishedAt": "2026-12-03",
       "assets": [
@@ -153,11 +183,16 @@
       ]
     },
     {
+      "slug": "sym2fa",
       "repo": "Sym2FA",
+      "branch": "main",
+      "icon": "res/icon32.png",
       "name": "Sym2FA",
       "category": "Utilities",
       "description": "HOTP/TOTP 2FA authenticator with QR scanner and bulk .txt import.",
       "notes": "Install the .jar.",
+      "logoUrl": "https://raw.githubusercontent.com/resymbian/Sym2FA/main/res/icon32.png",
+      "readme": "HOTP/TOTP 2FA authenticator for J2ME phones, forked from [Hotpants](https://github.com/baumschubser/hotpants) with bulk `.txt` import.\n\n## Features\n\n- Generates 6- and 8-digit TOTP/HOTP codes.\n- QR scanner and bulk import from `.txt` (`otpauth://` lines).\n- Companion web exporter ([Sym2FA-Web](https://github.com/resymbian/Sym2FA-Web)) for Google Authenticator QR exports.\n\n## Install\n\n1. Download `sym2fa-<version>.jar` from [Releases](https://github.com/resymbian/Sym2FA/releases).\n2. Copy it to your phone and open it from the File Manager.\n3. Grant camera/file permissions when prompted.\n\n## Build\n\n```sh\n./tools/bootstrap.sh\n./tools/build.sh\n```",
       "tag": "v2.2.0",
       "publishedAt": "2026-12-02",
       "assets": [
@@ -174,11 +209,16 @@
       ]
     },
     {
+      "slug": "snake",
       "repo": "Snake",
+      "branch": "main",
+      "icon": null,
       "name": "Snake",
       "category": "Games",
       "description": "Classic Snake game for keypad phones.",
       "notes": "Install the .jar.",
+      "logoUrl": null,
+      "readme": "A standalone Snake game for J2ME / Nokia S60 keypad phones (CLDC 1.1 / MIDP 2.0).\n\n## Features\n\n- Classic Snake with progressive speed and persistent high score (`RecordStore`).\n- Steer with `2`/`4`/`6`/`8` or D-pad, `5`/OK to start/pause, right soft key to quit.\n\n## Install\n\n1. Download `Snake.jar` from [Releases](https://github.com/resymbian/Snake/releases).\n2. Copy it to your phone and open it from the File Manager.\n\n## Build\n\n```sh\nmvn package\n```",
       "tag": "v2.0.0",
       "publishedAt": "2026-12-02",
       "assets": [
@@ -195,11 +235,16 @@
       ]
     },
     {
+      "slug": "taskadmin",
       "repo": "TaskAdmin",
+      "branch": "main",
+      "icon": null,
       "name": "TaskAdmin",
       "category": "System",
       "description": "Native S60 task manager and \"mark all Inbox read\" utility.",
       "notes": "Requires hacked Symbian (installserver / Open4All).",
+      "logoUrl": null,
+      "readme": "A lightweight task manager for Symbian S60 3rd Edition (Nokia E51).\n\n## Features\n\n- Lists running tasks and owning processes.\n- Close or kill tasks (`TApaTask::EndTask` / `KillTask`), with protected system processes.\n- **Mark all read**: clears the unread flag on all Inbox/message-store entries.\n\n## Install\n\n1. Requires a hacked Symbian phone (`installserver` / Open4All, since it uses `PowerMgmt`).\n2. Download `TaskAdmin.sisx` from [Releases](https://github.com/resymbian/TaskAdmin/releases), copy it to the phone, and install it.\n\n## Build\n\nBuilt with the same S60 3rd FP1 Docker SDK as [NotiHelper](https://github.com/resymbian/NotiHelper).",
       "tag": "v1.0.11",
       "publishedAt": "2026-12-02",
       "assets": [
@@ -211,11 +256,16 @@
       ]
     },
     {
+      "slug": "sydb",
       "repo": "sydb",
+      "branch": "main",
+      "icon": null,
       "name": "sydb",
       "category": "System",
       "description": "adb-like bridge for Symbian over Bluetooth RFCOMM or Wi-Fi.",
       "notes": "Install .sisx on phone (hacked Symbian) + CLI package on Linux.",
+      "logoUrl": null,
+      "readme": "**adb for Symbian phones.** A native on-phone server (`sydbd.exe`) and host CLI for file transfer, screen capture, and key injection over Bluetooth RFCOMM or Wi-Fi.\n\n## Features\n\n- **Transports:** Bluetooth RFCOMM (`bt:MAC[:CH]`, default on phone, auto-scans free channels) and TCP over Wi-Fi (`tcp:HOST[:PORT]`).\n- **Commands:** `ping`, `info`, `ls`, `pull`, `push` (CRC-32 checked), `screenshot` (BMP), and `key`.\n- **Auth & confirmation:** 6-digit pairing code generated in `C:\\data\\sydbd.token` (shown in the App Menu launcher), HMAC-SHA256 challenge/response, and on-phone Yes/No approval remembered per `sydbd` session.\n- **Autostart & App Menu:** Starts at boot and includes an App Menu launcher to view the pairing code or stop the daemon.\n\n## Install\n\n### Phone (`SISX`)\n\n1. Requires a hacked Symbian phone (`installserver` / Open4All).\n2. Download `sydb-0.2.9.sisx` from [Releases](https://github.com/resymbian/sydb/releases) and install it.\n3. Pair the phone with your Linux host over Bluetooth (or connect to Wi-Fi if using `transport=tcp` in `C:\\data\\sydbd.ini`).\n4. Open **sydbd** from the App Menu (or reboot) to see the 6-digit pairing code.\n\n### Host (`Linux`)\n\nDownload the `.deb`, `.rpm`, or `.pkg.tar.zst` from [Releases](https://github.com/resymbian/sydb/releases):\n\n```sh\nsudo apt install ./sydb_0.2.9_all.deb        # Debian / Ubuntu\nsudo dnf install ./sydb-0.2.9-1.noarch.rpm   # Fedora / RHEL\nsudo pacman -U sydb-0.2.9-1-any.pkg.tar.zst  # Arch Linux\n```\n\nSave your 6-digit code in `~/.config/sydb/token` (or pass `--token 123456`):\n\n```sh\nmkdir -p ~/.config/sydb && printf '%s\\n' '123456' > ~/.config/sydb/token && chmod 600 ~/.config/sydb/token\n```\n\n## Quick start\n\n```sh\nsydb -t bt:AA:BB:CC:DD:EE:FF ping\nsydb -t bt:AA:BB:CC:DD:EE:FF ls 'E:\\'\nsydb -t bt:AA:BB:CC:DD:EE:FF screenshot e51.bmp\nsydb -t tcp:192.168.1.50 push App.jar 'E:\\App.jar'\n```\n\n## Build\n\n```sh\nsh packaging/build-all.sh    # deb + rpm + Arch package\nserver/build.sh              # S60SDK / GCC14 / ELF2E32\nserver/package.sh            # makesis / signsis / rcomp\n```\n\n## License\n\nMIT.",
       "tag": "v0.2.9",
       "publishedAt": "2026-12-07",
       "assets": [

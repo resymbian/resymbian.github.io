@@ -1,16 +1,20 @@
-/* Classic HTML style, lightweight for Symbian S60 & legacy browsers */
+/* Classic HTML style, optimized for small-screen Nokia S60 & legacy browsers */
 body {
   margin: 0;
-  padding: 8px;
+  padding: 4px;
   background: #e8e8e8;
   color: #111111;
   font-family: Verdana, Arial, Helvetica, sans-serif;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.4;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 a {
   color: #003399;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 a:visited {
@@ -21,61 +25,75 @@ a:hover {
   color: #cc0000;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 .page {
-  max-width: 880px;
+  max-width: 820px;
   margin: 0 auto;
   background: #ffffff;
   border: 1px solid #888888;
-  padding: 12px 16px;
+  padding: 8px 10px;
 }
 
 .site-header {
   border-bottom: 2px solid #003399;
-  padding-bottom: 8px;
-  margin-bottom: 12px;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
 }
 
 .site-title {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: bold;
   color: #003399;
   text-decoration: none;
 }
 
 .site-sub {
-  font-size: 12px;
+  font-size: 11px;
   color: #444444;
   margin-top: 2px;
 }
 
 .site-nav {
   margin-top: 6px;
-  font-size: 12px;
+  font-size: 11px;
+  line-height: 1.6;
 }
 
 .site-nav a {
   text-decoration: none;
-  margin-right: 8px;
 }
 
 h1, h2, h3 {
   color: #111111;
-  margin: 12px 0 6px 0;
+  margin: 10px 0 5px 0;
 }
 
-h1 { font-size: 17px; }
-h2 { font-size: 15px; border-bottom: 1px solid #cccccc; padding-bottom: 3px; }
-h3 { font-size: 13px; }
+h1 { font-size: 16px; }
+h2 { font-size: 14px; border-bottom: 1px solid #cccccc; padding-bottom: 3px; }
+h3 { font-size: 12px; }
 
 p {
   margin: 0 0 8px 0;
 }
 
+ul, ol {
+  margin: 0 0 8px 0;
+  padding-left: 18px;
+}
+
+li {
+  margin: 3px 0;
+}
+
 fieldset {
   border: 1px solid #999999;
   background: #f9f9f9;
-  padding: 8px 10px;
-  margin: 0 0 12px 0;
+  padding: 6px 8px;
+  margin: 0 0 10px 0;
 }
 
 legend {
@@ -84,28 +102,30 @@ legend {
   padding: 0 4px;
 }
 
-table.apps {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 6px 0 14px 0;
-  font-size: 12px;
-}
-
-table.apps th,
-table.apps td {
+.app-card {
   border: 1px solid #cccccc;
-  padding: 6px 8px;
-  text-align: left;
-  vertical-align: top;
+  background: #fafafa;
+  padding: 8px;
+  margin-bottom: 8px;
 }
 
-table.apps th {
-  background: #eef2f9;
-  color: #003399;
+.app-head {
+  margin-bottom: 4px;
+}
+
+.app-icon {
+  vertical-align: middle;
+  margin-right: 6px;
+  border: 1px solid #dddddd;
+}
+
+.app-title {
+  font-size: 14px;
+  font-weight: bold;
 }
 
 .dl-list {
-  margin: 0;
+  margin: 4px 0 0 0;
   padding-left: 16px;
 }
 
@@ -126,10 +146,47 @@ table.apps th {
   padding: 1px 4px;
 }
 
+pre, code {
+  font-family: monospace;
+  font-size: 11px;
+  background: #f2f2f2;
+}
+
+code {
+  padding: 1px 3px;
+}
+
+pre {
+  padding: 6px;
+  border: 1px solid #dddddd;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.readme table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0 10px 0;
+  font-size: 11px;
+}
+
+.readme th,
+.readme td {
+  border: 1px solid #cccccc;
+  padding: 4px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.readme th {
+  background: #eef2f9;
+}
+
 .site-footer {
   border-top: 1px solid #cccccc;
-  margin-top: 18px;
-  padding-top: 8px;
+  margin-top: 14px;
+  padding-top: 6px;
   font-size: 11px;
   color: #555555;
 }

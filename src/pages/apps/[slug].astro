@@ -1,0 +1,75 @@
+---
+import { marked } from 'marked';
+import Layout from '../../layouts/Layout.astro';
+import releases from '../../data/releases.json';
+
+export function getStaticPaths() {
+  return releases.projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project }
+  }));
+}
+
+const { project } = Astro.props;
+const readmeHtml = project.readme ? await marked.parse(project.readme) : '';
+
+function fmtSize(bytes: number) {
+  if (!bytes) return '';
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+---
+
+<Layout
+  title={`${project.name} — Resymbian`}
+  description={project.description}
+>
+  <p class="muted">
+    <a href="/">← Back to all apps</a>
+  </p>
+
+  <div class="app-head" style="margin-bottom:8px;">
+    {project.logoUrl && (
+      <img
+        src={project.logoUrl}
+        alt={project.name}
+        width="40"
+        height="40"
+        class="app-icon"
+      />
+    )}
+    <strong style="font-size:16px;">{project.name}</strong>
+    {' '}
+    {project.tag && <span class="tag">{project.tag}</span>}
+    {' '}
+    <span class="muted">({project.category})</span>
+  </div>
+
+  <p>{project.description}</p>
+
+  <fieldset>
+    <legend>Direct Downloads {project.tag ? `(${project.tag})` : ''}</legend>
+    {project.assets.length > 0 ? (
+      <ul class="dl-list">
+        {project.assets.map((a) => (
+          <li>
+            <a href={a.url}>{a.name}</a>{' '}
+            <span class="muted">({fmtSize(a.size)})</span>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>
+        <a href={`https://github.com/resymbian/${project.repo}/releases`}>View releases on GitHub</a>
+      </p>
+    )}
+    <p class="muted" style="margin-top:6px;margin-bottom:0;">
+      Source: <a href={`https://github.com/resymbian/${project.repo}`}>github.com/resymbian/{project.repo}</a>
+    </p>
+  </fieldset>
+
+  {readmeHtml && (
+    <div class="readme" set:html={readmeHtml} />
+  )}
+</Layout>
