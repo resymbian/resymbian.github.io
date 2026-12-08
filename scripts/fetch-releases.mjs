@@ -123,7 +123,8 @@ function cleanReadme(md) {
   text = text.replace(/^\s*(?:<h1[^>]*>[\s\S]*?<\/h1>\s*)+/i, '');
   text = text.replace(/^\s*!\[[^\]]*\]\([^)]+\)\s*/i, '');
   text = text.replace(/^\s*#\s+[^\n]+\n+/, '');
-  // Rewrite relative ../../releases links to GitHub releases
+  // Rewrite relative ../../releases links to GitHub releases and replace em/en dashes
+  text = text.replace(/[—–]/g, '-');
   return text.trim();
 }
 
