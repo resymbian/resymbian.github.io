@@ -1,0 +1,245 @@
+{
+  "generatedAt": "2026-12-08",
+  "projects": [
+    {
+      "repo": "ResyGram",
+      "name": "ResyGram",
+      "category": "Messaging",
+      "description": "Telegram client for J2ME / Symbian (direct MTProto, no proxy).",
+      "notes": "Install the .jar. Optional: NotiHelper for background notifications.",
+      "tag": "v0.2.20",
+      "publishedAt": "2026-12-08",
+      "assets": [
+        {
+          "name": "ResyGram-0.2.20.jad",
+          "size": 572,
+          "url": "https://github.com/resymbian/ResyGram/releases/download/v0.2.20/ResyGram-0.2.20.jad"
+        },
+        {
+          "name": "ResyGram-0.2.20.jar",
+          "size": 724417,
+          "url": "https://github.com/resymbian/ResyGram/releases/download/v0.2.20/ResyGram-0.2.20.jar"
+        }
+      ]
+    },
+    {
+      "repo": "SymCord",
+      "name": "SymCord",
+      "category": "Messaging",
+      "description": "Discord client for Symbian S60v3 / J2ME with emojis and reactions.",
+      "notes": "Requires nnproject TLS 1.2 patch on S60v3.",
+      "tag": "v1.7.5",
+      "publishedAt": "2026-12-08",
+      "assets": [
+        {
+          "name": "discofi.jad",
+          "size": 403,
+          "url": "https://github.com/resymbian/SymCord/releases/download/v1.7.5/discofi.jad"
+        },
+        {
+          "name": "discofi.jar",
+          "size": 223211,
+          "url": "https://github.com/resymbian/SymCord/releases/download/v1.7.5/discofi.jar"
+        },
+        {
+          "name": "discofi_debug.jad",
+          "size": 428,
+          "url": "https://github.com/resymbian/SymCord/releases/download/v1.7.5/discofi_debug.jad"
+        },
+        {
+          "name": "discofi_debug.jar",
+          "size": 308789,
+          "url": "https://github.com/resymbian/SymCord/releases/download/v1.7.5/discofi_debug.jar"
+        },
+        {
+          "name": "discofi_lite.jad",
+          "size": 408,
+          "url": "https://github.com/resymbian/SymCord/releases/download/v1.7.5/discofi_lite.jad"
+        },
+        {
+          "name": "discofi_lite.jar",
+          "size": 179125,
+          "url": "https://github.com/resymbian/SymCord/releases/download/v1.7.5/discofi_lite.jar"
+        },
+        {
+          "name": "discofi_samsung.jad",
+          "size": 411,
+          "url": "https://github.com/resymbian/SymCord/releases/download/v1.7.5/discofi_samsung.jad"
+        },
+        {
+          "name": "discofi_samsung.jar",
+          "size": 223271,
+          "url": "https://github.com/resymbian/SymCord/releases/download/v1.7.5/discofi_samsung.jar"
+        }
+      ]
+    },
+    {
+      "repo": "NotiHelper",
+      "name": "NotiHelper",
+      "category": "System",
+      "description": "Background notification helper for ResyGram and SymCord.",
+      "notes": "Requires hacked Symbian (installserver / Open4All).",
+      "tag": "v1.2.0",
+      "publishedAt": "2026-12-08",
+      "assets": [
+        {
+          "name": "NotiHelper.sisx",
+          "size": 11128,
+          "url": "https://github.com/resymbian/NotiHelper/releases/download/v1.2.0/NotiHelper.sisx"
+        }
+      ]
+    },
+    {
+      "repo": "STube",
+      "name": "STube",
+      "category": "Media",
+      "description": "YouTube client via S60Tube with RealPlayer video & MP3 audio player.",
+      "notes": "Install the .jar.",
+      "tag": "v1.0.14",
+      "publishedAt": "2026-12-08",
+      "assets": [
+        {
+          "name": "STube-1.0.14.jad",
+          "size": 467,
+          "url": "https://github.com/resymbian/STube/releases/download/v1.0.14/STube-1.0.14.jad"
+        },
+        {
+          "name": "STube-1.0.14.jar",
+          "size": 121731,
+          "url": "https://github.com/resymbian/STube/releases/download/v1.0.14/STube-1.0.14.jar"
+        }
+      ]
+    },
+    {
+      "repo": "SymTimer",
+      "name": "SymTimer",
+      "category": "Utilities",
+      "description": "Countdown timer and stopwatch with laps and alarm.",
+      "notes": "Install the .jar.",
+      "tag": "v1.2.2",
+      "publishedAt": "2026-12-08",
+      "assets": [
+        {
+          "name": "SymTimer-1.2.2.jad",
+          "size": 385,
+          "url": "https://github.com/resymbian/SymTimer/releases/download/v1.2.2/SymTimer-1.2.2.jad"
+        },
+        {
+          "name": "SymTimer-1.2.2.jar",
+          "size": 12975,
+          "url": "https://github.com/resymbian/SymTimer/releases/download/v1.2.2/SymTimer-1.2.2.jar"
+        }
+      ]
+    },
+    {
+      "repo": "SymFeed",
+      "name": "SymFeed",
+      "category": "Utilities",
+      "description": "Lightweight RSS/Atom feed reader for S60 / J2ME.",
+      "notes": "HTTPS feeds require nnproject TLS 1.2 patch.",
+      "tag": "v1.3.0",
+      "publishedAt": "2026-12-03",
+      "assets": [
+        {
+          "name": "SymFeed-1.3.0.jad",
+          "size": 461,
+          "url": "https://github.com/resymbian/SymFeed/releases/download/v1.3.0/SymFeed-1.3.0.jad"
+        },
+        {
+          "name": "SymFeed-1.3.0.jar",
+          "size": 73139,
+          "url": "https://github.com/resymbian/SymFeed/releases/download/v1.3.0/SymFeed-1.3.0.jar"
+        }
+      ]
+    },
+    {
+      "repo": "Sym2FA",
+      "name": "Sym2FA",
+      "category": "Utilities",
+      "description": "HOTP/TOTP 2FA authenticator with QR scanner and bulk .txt import.",
+      "notes": "Install the .jar.",
+      "tag": "v2.2.0",
+      "publishedAt": "2026-12-02",
+      "assets": [
+        {
+          "name": "sym2fa-2.2.0.jad",
+          "size": 519,
+          "url": "https://github.com/resymbian/Sym2FA/releases/download/v2.2.0/sym2fa-2.2.0.jad"
+        },
+        {
+          "name": "sym2fa-2.2.0.jar",
+          "size": 149607,
+          "url": "https://github.com/resymbian/Sym2FA/releases/download/v2.2.0/sym2fa-2.2.0.jar"
+        }
+      ]
+    },
+    {
+      "repo": "Snake",
+      "name": "Snake",
+      "category": "Games",
+      "description": "Classic Snake game for keypad phones.",
+      "notes": "Install the .jar.",
+      "tag": "v2.0.0",
+      "publishedAt": "2026-12-02",
+      "assets": [
+        {
+          "name": "Snake.jad",
+          "size": 250,
+          "url": "https://github.com/resymbian/Snake/releases/download/v2.0.0/Snake.jad"
+        },
+        {
+          "name": "Snake.jar",
+          "size": 10624,
+          "url": "https://github.com/resymbian/Snake/releases/download/v2.0.0/Snake.jar"
+        }
+      ]
+    },
+    {
+      "repo": "TaskAdmin",
+      "name": "TaskAdmin",
+      "category": "System",
+      "description": "Native S60 task manager and \"mark all Inbox read\" utility.",
+      "notes": "Requires hacked Symbian (installserver / Open4All).",
+      "tag": "v1.0.11",
+      "publishedAt": "2026-12-02",
+      "assets": [
+        {
+          "name": "TaskAdmin.sisx",
+          "size": 12912,
+          "url": "https://github.com/resymbian/TaskAdmin/releases/download/v1.0.11/TaskAdmin.sisx"
+        }
+      ]
+    },
+    {
+      "repo": "sydb",
+      "name": "sydb",
+      "category": "System",
+      "description": "adb-like bridge for Symbian over Bluetooth RFCOMM or Wi-Fi.",
+      "notes": "Install .sisx on phone (hacked Symbian) + CLI package on Linux.",
+      "tag": "v0.2.9",
+      "publishedAt": "2026-12-07",
+      "assets": [
+        {
+          "name": "sydb-0.2.9-1-any.pkg.tar.zst",
+          "size": 12573,
+          "url": "https://github.com/resymbian/sydb/releases/download/v0.2.9/sydb-0.2.9-1-any.pkg.tar.zst"
+        },
+        {
+          "name": "sydb-0.2.9-1.noarch.rpm",
+          "size": 16069,
+          "url": "https://github.com/resymbian/sydb/releases/download/v0.2.9/sydb-0.2.9-1.noarch.rpm"
+        },
+        {
+          "name": "sydb-0.2.9.sisx",
+          "size": 21888,
+          "url": "https://github.com/resymbian/sydb/releases/download/v0.2.9/sydb-0.2.9.sisx"
+        },
+        {
+          "name": "sydb_0.2.9_all.deb",
+          "size": 9602,
+          "url": "https://github.com/resymbian/sydb/releases/download/v0.2.9/sydb_0.2.9_all.deb"
+        }
+      ]
+    }
+  ]
+}

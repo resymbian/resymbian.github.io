@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+
+const {
+  title = 'Resymbian — Symbian S60 & J2ME Downloads',
+  description = 'Direct downloads for Resymbian Symbian S60 and J2ME apps, lightweight for classic Nokia phones.'
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="page">
+      <div class="site-header">
+        <a class="site-title" href="/">Resymbian</a>
+        <div class="site-sub">Apps &amp; tools for Symbian S60 3rd Edition &amp; J2ME phones</div>
+        <div class="site-nav">
+          <a href="#downloads">Downloads</a> |
+          <a href="#web-tools">Web Tools</a> |
+          <a href="#install">Quick Install</a> |
+          <a href="https://github.com/resymbian">GitHub</a>
+        </div>
+      </div>
+
+      <slot />
+
+      <div class="site-footer">
+        Resymbian · Lightweight HTML page, no JavaScript required.
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+import releases from '../data/releases.json';
+
+function fmtSize(bytes: number) {
+  if (!bytes) return '';
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+---
+
+<Layout>
+  <fieldset>
+    <legend>Direct Downloads</legend>
+    <p>
+      Every link below points directly to the latest release file so you can download
+      straight from your Nokia phone without loading the full GitHub web UI.
+    </p>
+    <p class="muted">
+      Last updated: {releases.generatedAt}
+    </p>
+  </fieldset>
+
+  <h2 id="downloads">Apps &amp; Utilities</h2>
+
+  <table class="apps">
+    <thead>
+      <tr>
+        <th>App</th>
+        <th>Version</th>
+        <th>Direct Download</th>
+      </tr>
+    </thead>
+    <tbody>
+      {releases.projects.map((p) => (
+        <tr>
+          <td>
+            <strong>{p.name}</strong> <span class="muted">({p.category})</span><br />
+            {p.description}<br />
+            <span class="muted">{p.notes}</span>
+          </td>
+          <td>
+            {p.tag ? (
+              <>
+                <span class="tag">{p.tag}</span>
+                {p.publishedAt && <div class="muted">{p.publishedAt}</div>}
+              </>
+            ) : (
+              <span class="muted">—</span>
+            )}
+          </td>
+          <td>
+            {p.assets.length > 0 ? (
+              <ul class="dl-list">
+                {p.assets.map((a) => (
+                  <li>
+                    <a href={a.url}>{a.name}</a>{' '}
+                    <span class="muted">({fmtSize(a.size)})</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <a href={`https://github.com/resymbian/${p.repo}/releases`}>Releases page</a>
+            )}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2 id="web-tools">Web Tools (Modern Browser)</h2>
+  <ul>
+    <li>
+      <a href="https://resymbian.github.io/resymbian-studio/"><strong>Resymbian Studio</strong></a> —
+      Crop/resize images &amp; GIFs for S60 screens and compress audio/ringtones in your browser.
+    </li>
+    <li>
+      <a href="https://resymbian.github.io/Sym2FA-Web/"><strong>Sym2FA-Web</strong></a> —
+      Convert Google Authenticator QR exports into <code>sym2fa-keys.txt</code> for Sym2FA.
+    </li>
+  </ul>
+
+  <h2 id="install">Quick Install</h2>
+  <ol>
+    <li>
+      <strong>J2ME apps (<code>.jar</code>):</strong> Download the <code>.jar</code> file
+      (or <code>.jad</code> + <code>.jar</code> in the same folder) and open it from the phone's File Manager.
+    </li>
+    <li>
+      <strong>HTTPS on S60v3 (SymCord, SymFeed):</strong> Install the
+      <a href="https://nnproject.cc/tls/">nnproject TLS 1.2 patch</a> first.
+    </li>
+    <li>
+      <strong>Native Symbian apps (<code>.sisx</code> — NotiHelper, TaskAdmin, sydb):</strong>
+      Requires a hacked Symbian phone (<code>installserver</code> / Open4All).
+    </li>
+  </ol>
+</Layout>
