@@ -1,0 +1,143 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Jailbreaking S60 Devices — Resymbian"
+  description="Step-by-step guide to jailbreaking Symbian S60v3, S60v5, and Symbian^3 phones, readable on classic Nokia browsers."
+>
+  <h1>Jailbreaking S60 Devices</h1>
+  <p class="muted">
+    Adapted from <a href="https://lpcwiki.miraheze.org/wiki/Jailbreaking_S60_devices">LPCWiki</a>
+    for lightweight reading on Symbian phones.
+  </p>
+
+  <fieldset>
+    <legend>About</legend>
+    <p>
+      Starting with Symbian 9 (S60 3rd Edition), Symbian introduced platform security and forced
+      app signing, so unsigned <code>.sis</code> / <code>.sisx</code> apps cannot install without
+      certificate errors.
+    </p>
+    <p>
+      Jailbreaking lets you install unsigned SIS/SISX apps (such as NotiHelper, TaskAdmin, and sydb),
+      access <code>C:\sys</code> and <code>C:\private</code>, and apply system patches via ROMPatcher+.
+    </p>
+    <p class="muted">
+      Note: S60 1st and 2nd Edition do not require jailbreaking. For Nokia Belle FP2 (e.g. 808 PureView)
+      or Sony Ericsson S60 devices, see the dedicated guides on LPCWiki.
+    </p>
+    <p>
+      All files referenced below are mirrored in the
+      <a href="https://mega.nz/folder/jH4QAL5J#jUQJTDDSmU-5z_GJBCMJAg">LPCWiki MEGA folder</a>.
+    </p>
+  </fieldset>
+
+  <h2>Method 1: Trend Micro Mobile Security (Nokia)</h2>
+  <p class="muted">
+    Nokia phones only. For Samsung, LG, Sony Ericsson, or if this fails, use Method 2 or 3 below.
+  </p>
+
+  <ol>
+    <li>
+      <strong>Allow unsigned installations (Eseries only):</strong> Open App Manager (Installations / Tools)
+      → <em>Options → Settings</em> → set <em>Software installation</em> to <strong>All</strong>.
+    </li>
+    <li>
+      <strong>Install X-plore:</strong> Download
+      <a href="https://mega.nz/folder/jH4QAL5J#jUQJTDDSmU-5z_GJBCMJAg/file/TShiDDIb">x-plore_s60_3rd_1_64.sisx</a>
+      and install it. (If it fails, set the phone date to <code>2022</code> and try again.)
+    </li>
+    <li>
+      <strong>Extract tmquarantine:</strong> Download
+      <a href="https://mega.nz/folder/jH4QAL5J#jUQJTDDSmU-5z_GJBCMJAg/file/eDok3TiT">tmquarantine.zip</a>
+      and use X-plore to extract it to the root of <code>C:\</code> so <code>C:\tmquarantine\</code> contains 4 files.
+    </li>
+    <li>
+      <strong>Install Mobile Security:</strong> Download
+      <a href="https://mega.nz/folder/jH4QAL5J#jUQJTDDSmU-5z_GJBCMJAg/file/HeoUXLbJ">Mobile Security.sis</a>.
+      Set the phone date to <strong>31/12/2012</strong> and install it. If asked to reboot, choose <strong>No</strong>.
+    </li>
+    <li>
+      <strong>Restore quarantine:</strong> Open Mobile Security → <em>Options → Quarantine list → Options → Mark/Unmark → Mark all</em>,
+      then <em>Options → Restore → Yes</em>. Afterwards you can uninstall Mobile Security.
+    </li>
+    <li>
+      <strong>Install ROMPatcher+:</strong> Download
+      <a href="https://mega.nz/folder/jH4QAL5J#jUQJTDDSmU-5z_GJBCMJAg/file/PaxGzJAK">RomPatcherPlus_3.1_LiteVersion.sisx</a>
+      and install it.
+    </li>
+    <li>
+      <strong>Apply patches:</strong> Open ROMPatcher+ and enable both <code>Install Server RP+</code>
+      and <code>Open4All RP+</code>, then select <em>Options → Add to Auto</em> on both.
+      Green checkmarks mean the phone is jailbroken. You can now set the date back to today.
+    </li>
+  </ol>
+
+  <h3>Troubleshooting: Red cross on Install Server</h3>
+  <p>
+    On Symbian 9.1 and most 9.2 phones (except TI OMAP 2420 devices like N95), <code>Install Server RP+</code>
+    shows a red cross. In that case:
+  </p>
+  <ol>
+    <li>
+      Download the
+      <a href="https://mega.nz/folder/jH4QAL5J#jUQJTDDSmU-5z_GJBCMJAg/file/3HwgCJpS">installserver pack</a>
+      and check <code>info.txt</code> for the matching <code>installserver.exe</code> for your device/OS version.
+    </li>
+    <li>
+      Enable <code>Open4All RP+</code> in ROMPatcher+, then copy the matching <code>installserver.exe</code>
+      into <code>C:\sys\bin\</code> using X-plore. (You do not need the ROMPatcher Install Server patch after this.)
+    </li>
+  </ol>
+  <p class="muted">
+    If you get "File corrupted" on every SIS install, you copied the wrong <code>installserver.exe</code> for your device.
+  </p>
+
+  <h3>Troubleshooting: Expired certificate (S60 5th / network time)</h3>
+  <p>
+    On some S60 5th Edition devices, cellular network time overrides the date check. Dial <code>*#7370#</code>
+    to reset the phone and complete the jailbreak <strong>without a SIM card inserted</strong>.
+  </p>
+
+  <h2>Method 2: Symantec Symbian Hack (All S60v3+ &amp; non-Nokia)</h2>
+  <ol>
+    <li>Insert a SIM card (active service is not required) and install X-plore.</li>
+    <li>
+      Download
+      <a href="https://mega.nz/folder/jH4QAL5J#jUQJTDDSmU-5z_GJBCMJAg/file/eX4EQQSY">NortonHackLDD.zip</a>,
+      extract it, and install <code>NortonSymbianHackLDD.sis</code>.
+    </li>
+    <li>
+      Open Norton → <em>AntiVirus → Quarantine list → Options → Restore all → Yes</em>.
+    </li>
+    <li>
+      Uninstall Symantec Symbian Hack from App Manager, delete <code>C:\shared\</code>, set the date to
+      <code>2012</code>, and follow steps 6–7 above (ROMPatcher+).
+    </li>
+  </ol>
+
+  <h2>Method 3: CProfDriver_SISX.ldd Hack (No SIM required)</h2>
+  <p>
+    If Methods 1 and 2 show red crosses on both patches (e.g. older E90 firmwares):
+  </p>
+  <ol>
+    <li>
+      Download the <a href="https://phoneky.com/applications/?s=download&id=y0y15175">.sis package</a>
+      (contains CapsOn, CapsOff, HelloCarbide, and X-plore) and set the phone date to <strong>05/11/2007</strong>.
+    </li>
+    <li>
+      Install the package (choose Pre-FP1 / FP1 / FP2, or the dedicated package for E50/E51/E61).
+    </li>
+    <li>
+      Open X-plore, press <code>0</code> (or <em>Menu → Tools → Configuration</em>) and check the first four boxes.
+    </li>
+    <li>
+      Minimize X-plore, open <strong>HelloCarbide</strong>, select <em>Options → Menu1 → Yes</em> (it will close).
+    </li>
+    <li>
+      Switch back to X-plore and extract <code>installserver.exe</code> and <code>CProfDriver_SISX.ldd</code>
+      from <code>Hack.zip</code> into <code>C:\sys\bin\</code>, then restart the phone.
+    </li>
+  </ol>
+</Layout>

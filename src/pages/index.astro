@@ -12,17 +12,39 @@ function fmtSize(bytes: number) {
 
 <Layout>
   <fieldset>
-    <legend>Direct Downloads</legend>
+    <legend>What is Resymbian?</legend>
     <p>
-      Every link below points directly to the latest release file so you can download
-      straight from your Nokia phone without loading the full GitHub web UI.
-    </p>
-    <p class="muted">
-      Last updated: {releases.generatedAt}
+      <strong>Keeping Symbian &amp; J2ME usable today.</strong> Resymbian builds essential,
+      privacy-focused software (no proxies where possible, reproducible GitHub Actions builds)
+      for classic <strong>Nokia, Sony Ericsson, Samsung, and Panasonic</strong> Symbian and J2ME
+      (MIDP 2.0 / CLDC 1.1) devices — not just Nokia.
     </p>
   </fieldset>
 
-  <h2 id="downloads">Apps &amp; Utilities</h2>
+  <fieldset>
+    <legend>Must-Have Prerequisites</legend>
+    <ul>
+      <li>
+        <strong><a href="https://nnproject.cc/tls/">nnproject TLS 1.2 Patch</a></strong> —
+        Required on Symbian S60v3 for modern HTTPS apps (SymCord, SymFeed).
+      </li>
+      <li>
+        <strong><a href="/jailbreak/">Jailbreak S60 Guide</a></strong> —
+        Required to install unsigned <code>.sisx</code> apps (NotiHelper, TaskAdmin, sydb) via
+        <code>installserver</code> / Open4All.
+      </li>
+      <li>
+        <strong><a href="#downloads">NotiHelper</a></strong> —
+        Native S60 background notifications and Messaging Inbox entries for ResyGram &amp; SymCord.
+      </li>
+    </ul>
+  </fieldset>
+
+  <h2 id="downloads">Direct Downloads</h2>
+  <p class="muted">
+    Direct links to the latest release files — no need to load the full GitHub web UI on your phone.
+    Last updated: {releases.generatedAt}.
+  </p>
 
   <table class="apps">
     <thead>
@@ -88,12 +110,12 @@ function fmtSize(bytes: number) {
       (or <code>.jad</code> + <code>.jar</code> in the same folder) and open it from the phone's File Manager.
     </li>
     <li>
-      <strong>HTTPS on S60v3 (SymCord, SymFeed):</strong> Install the
+      <strong>HTTPS on S60v3:</strong> Install the
       <a href="https://nnproject.cc/tls/">nnproject TLS 1.2 patch</a> first.
     </li>
     <li>
-      <strong>Native Symbian apps (<code>.sisx</code> — NotiHelper, TaskAdmin, sydb):</strong>
-      Requires a hacked Symbian phone (<code>installserver</code> / Open4All).
+      <strong>Native Symbian apps (<code>.sisx</code>):</strong>
+      Follow the <a href="/jailbreak/">Jailbreak S60 guide</a> first.
     </li>
   </ol>
 </Layout>
