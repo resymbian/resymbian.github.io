@@ -14,10 +14,9 @@ function fmtSize(bytes: number) {
   <fieldset>
     <legend>What is Resymbian?</legend>
     <p>  
-      <strong>Keeping Symbian &amp; J2ME usable today.</strong> Resymbian builds essential,
-      privacy-focused software (no proxies where possible, reproducible GitHub Actions builds)
-      for classic <strong>Nokia, Sony Ericsson, Samsung, and Panasonic</strong> Symbian and J2ME
-      (MIDP 2.0 / CLDC 1.1) devices, not just Nokia.
+      Resymbian is a project i started to bring Symbian phones back to life and make it my daily driver. <br>
+      I have a Nokia E51, where i test all this software. Im still learning, so if you find any error on the software pls open issue or pr on Github. <br>
+      Hope you can enjoy again your symbian as i am doing!
     </p>
   </fieldset>  
   <fieldset>
@@ -32,26 +31,26 @@ function fmtSize(bytes: number) {
 
   <fieldset>
     <legend>Must-Have Prerequisites</legend>
+    <p>Old symbian phones, like S60 ones, dont have support for modern security protocols like TLS 1.2, and are also closed to non-signed software. But the problem is that we cannot sign our apps with a dev certificate because that servoices has dissapeared. So this are the must have:</p>
     <ul>
       <li>
         <strong><a href="https://nnproject.cc/tls/">nnproject TLS 1.2 Patch</a></strong>:
-        Required on Symbian S60v3 for modern HTTPS apps (SymCord, SymFeed).
+        Brings support for modern TLS
       </li>
       <li>
         <strong><a href="/jailbreak/">Jailbreak S60 Guide</a></strong>:
-        Required to install unsigned <code>.sisx</code> apps (NotiHelper, TaskAdmin, sydb) via
-        <code>installserver</code> / Open4All.
+        Required to install .sisx (native apps, like Notihelper).
       </li>
       <li>
         <strong><a href="/apps/notihelper/">NotiHelper</a></strong>:
-        Native S60 background notifications and Messaging Inbox entries for ResyGram &amp; SymCord.
+        Native S60 background notifications and Messaging Inbox entries for ResyGram &amp; SymCord. Because J2ME apps dont have access to notifications, i created this app as a bridge
       </li>
     </ul>
   </fieldset>
 
   <h2 id="downloads">Apps &amp; Direct Downloads</h2>
   <p class="muted">
-    Tap an app for its guide/README, or download directly without loading GitHub Web.
+    Tap an app for its guide/README, or download directly without loading GitHub Web (loads github release directly)
     Updated: {releases.generatedAt}.
   </p>
 
@@ -137,6 +136,10 @@ function fmtSize(bytes: number) {
     <li>
       <a href="https://lpcwiki.miraheze.org/wiki/Main_Page"><strong>LPCWiki</strong></a>:
       Legacy Portable Computing Wiki (jailbreaking, apps, and guides).
+    </li>
+    <li>
+      <a href="https://mrrosset.github.io/Symbian-Archive/index.html"><strong>Symbian Archive</strong></a>:
+      The best dev reference: sdk and ide downloads, documentation...
     </li>
     <li>
       <a href="https://gtrxac.fi/wiki/Main_Page"><strong>LPCWiki Proxy</strong></a>:
